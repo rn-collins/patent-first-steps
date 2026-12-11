@@ -9,7 +9,7 @@
 - `index.html`: the whole site (inline CSS, a little JS; all content shows without JS)
 - `img/`: public-domain patent drawings (Edison, U.S. Pat. 223,898; Wright, U.S. Pat. 821,393; U.S. National Archives via Wikimedia Commons), WebP
 - `fonts/`: Lexend Exa, Lexend and Reddit Mono (SIL Open Font License, licence texts included)
-- `manifest.json`, `icon-tc-*.png`, `og-card.png` (link preview card)
+- `manifest.json`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `og-card.png` (link preview card)
 - `.vercelignore`: keeps studio files (CLAUDE.md, AGENTS.md, this README, scripts) off the live site
 
 ## Local development
