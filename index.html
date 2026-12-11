@@ -64,6 +64,7 @@
 
   /* the sheet frame: a drawing-sheet border round the whole page */
   .frame{max-width:1240px;margin:14px auto;border:1.5px solid var(--rule-ink);background:var(--paper);position:relative}
+  .mono .ok,.call .l .ok,.refs .src .ok{letter-spacing:0;margin:0 -.2em 0 -.08em}
   .mono{font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
 
   /* title strip */
@@ -73,7 +74,9 @@
   .strip span{color:var(--soft)}
 
   /* ── HERO ── */
-  .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;padding:56px 44px 40px;align-items:start}
+  .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:'text fig' 'foot fig';grid-template-rows:auto 1fr;column-gap:40px;row-gap:0;padding:56px 44px 40px;align-items:start}
+  .htext{grid-area:text}.hfoot{grid-area:foot}.hero .fig{grid-area:fig}
+  .tally{font-size:12px;color:var(--soft);margin:22px 0 0;letter-spacing:.08em}
   .kicker{font-size:13px;color:var(--cobalt);margin:0 0 18px}
   h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-spacing:-.01em;margin:0 0 22px}
   h1 .line{display:block}
@@ -91,6 +94,7 @@
   .fig{margin:0;position:relative;justify-self:center;width:100%;max-width:520px}
   .sheetwrap{position:relative;transform:rotate(-1.2deg);box-shadow:0 1px 0 var(--rule),0 18px 40px -18px rgba(18,26,43,.45)}
   .sheetwrap img{display:block;width:100%;height:auto}
+  .sheetin{position:relative}
   .sheetwrap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
   .leader{stroke:var(--cobalt);stroke-width:2.6;fill:none;vector-effect:non-scaling-stroke}
   .dot{fill:var(--cobalt)}
@@ -102,7 +106,7 @@
   .gl i{font-style:normal;flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--cobalt);color:#fff;
     font-family:var(--mono);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
   .gl:hover,.gl:focus-visible{background:var(--cobalt-tint)}
-  .sticker{position:absolute;right:-14px;top:-18px;transform:rotate(8deg);background:var(--coral);color:var(--ink);
+  .sticker{position:absolute;right:-14px;top:-18px;transform:rotate(var(--r,8deg));z-index:3;background:var(--coral);color:var(--ink);
     font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.02em;padding:10px 14px;border-radius:6px;
     box-shadow:2px 3px 0 var(--ink);border:2px solid var(--ink)}
   figcaption,.credit{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--soft);margin-top:14px;line-height:1.5}
@@ -110,20 +114,21 @@
   figcaption a,.credit a{color:var(--soft)}
 
   /* ── BODY ── */
-  .wrap{max-width:820px;margin:0 auto;padding:0 26px 40px}
-  section{padding:46px 0 6px;border-top:1.5px solid var(--rule)}
-  section:first-child{border-top:0}
-  .sec{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-size:12.5px;color:var(--cobalt)}
-  h2{font-family:var(--display);font-weight:800;font-size:clamp(25px,3.2vw,34px);line-height:1.12;letter-spacing:-.005em;margin:0 0 10px}
+  .wrap{max-width:820px;margin:0 auto;padding:0 26px 40px;overflow-x:clip}
+  section{padding:56px 0 6px;position:relative}
+  .sec-st{top:44px;right:0;font-size:14px;padding:7px 11px}
+  .sec{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font-size:13px;color:var(--cobalt);border-top:2px solid var(--cobalt);padding-top:8px}
+  h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.005em;margin:0 0 10px}
   .lead{color:var(--soft);margin:6px 0 14px}
 
   /* four gates */
   .gates{counter-reset:g;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
-  .gate{background:var(--sheet);border:1.5px solid var(--ink);border-radius:12px;padding:16px 18px 16px 62px;position:relative;scroll-margin-top:24px}
-  .gate:before{counter-increment:g;content:counter(g);position:absolute;left:16px;top:15px;width:32px;height:32px;border-radius:50%;
-    background:var(--cobalt);color:#fff;font-family:var(--mono);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
+  .gate{background:var(--sheet);border:1.5px solid var(--ink);border-radius:12px;padding:16px 18px 16px 72px;position:relative;scroll-margin-top:24px;box-shadow:4px 4px 0 var(--ink)}
+  .gate:before{counter-increment:g;content:counter(g);position:absolute;left:16px;top:14px;width:40px;height:40px;border-radius:50%;
+    background:var(--cobalt);color:#fff;font-family:var(--mono);font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center}
   .gate b{display:block;font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.01em;margin-bottom:3px}
-  .gate:target{outline:3px solid var(--cobalt);outline-offset:3px;background:var(--cobalt-tint)}
+  .gate:target{outline:3px solid var(--ink);outline-offset:3px;background:var(--coral);color:var(--ink)}
+  .gate:target sup a{color:var(--ink)}
 
   /* checklist */
   .prog{height:10px;background:var(--sheet);border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;margin:16px 0 4px}
@@ -160,19 +165,40 @@
   details.myth summary::-webkit-details-marker{display:none}
   details.myth summary .tapn{flex:0 0 auto;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
     color:var(--ink);background:var(--coral);border:1.5px solid var(--ink);border-radius:5px;padding:2px 8px;margin-top:2px}
-  details.myth[open] summary .tapn{background:var(--cobalt-tint)}
-  details.myth[open] summary .tapn:after{content:"ed"}
-  details.myth .truth{padding:0 16px 14px;color:var(--soft);font-size:15.5px;margin:0}
+  details.myth summary{position:relative}
+  details.myth .stamp{display:none;flex:0 0 auto;font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.04em;color:var(--ink);background:var(--coral);border:2px solid var(--ink);border-radius:5px;padding:3px 8px;transform:rotate(-8deg);box-shadow:2px 2px 0 var(--ink)}
+  details.myth[open] .tapn{display:none}
+  details.myth[open] .stamp{display:inline-block}
+  details.myth .truth{margin:0 16px 14px;padding:2px 0 2px 12px;border-left:3px solid var(--coral);color:var(--soft);font-size:15.5px}
 
   .callgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
   .call{text-decoration:none;background:var(--sheet);border:1.5px solid var(--ink);border-radius:12px;padding:14px 16px;color:var(--ink);display:block;box-shadow:3px 3px 0 var(--cobalt)}
   .call .l{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
-  .call .v{font-family:var(--display);font-weight:800;font-size:19px;color:var(--cobalt);margin-top:4px}
+  .call .v{font-family:var(--display);font-weight:800;font-size:clamp(21px,6.2vw,28px);line-height:1.15;color:var(--cobalt);margin-top:6px}
+  .call.hot{background:var(--coral);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+  .call.hot .l{color:var(--ink)}
+  .call.hot .v{color:var(--ink)}
+  .call.hot sup a{color:var(--ink)}
 
   .box2{background:var(--sheet);border:1.5px solid var(--rule);border-radius:14px;padding:16px 18px;margin:14px 0}
   .box2 ul{margin:0;padding-left:18px}
   .box2 li{margin:9px 0;font-size:15.5px}
 
+  .arch{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin:22px 0 8px}
+  .arc{margin:0}
+  .arc img{display:block;width:100%;height:auto;transform:rotate(var(--r));box-shadow:0 16px 32px -18px rgba(18,26,43,.55)}
+  .selfcheck{margin:26px 0 6px;border:2px dashed var(--cobalt);border-radius:14px;padding:16px 18px;background:var(--sheet)}
+  .sc-h{font-size:12.5px;color:var(--cobalt);margin:0 0 12px}
+  .sc-row{display:flex;flex-wrap:wrap;gap:10px}
+  .sc{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 14px 8px 8px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:600 15px var(--body);cursor:pointer}
+  .sc i{font-style:normal;width:28px;height:28px;border-radius:50%;border:2px solid var(--cobalt);color:var(--cobalt);font:700 13px var(--mono);display:flex;align-items:center;justify-content:center}
+  .sc[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+  .sc[aria-pressed=true] i{background:#fff;border-color:#fff}
+  .sc-out{font-weight:600;margin:14px 0 10px;min-height:26px}
+  .sc-out.all{display:inline-block;background:var(--coral);border:2px solid var(--ink);border-radius:8px;padding:4px 10px;box-shadow:2px 2px 0 var(--ink)}
+  .sc-share{min-height:46px;font-size:15px}
+  .sc-note{font-size:13px;color:var(--soft);margin:10px 0 0}
+  .printrow{margin:8px 0 4px}
   .legal{background:var(--cobalt-tint);border:1.5px solid var(--cobalt);border-radius:12px;padding:16px 18px;font-size:15px;margin:16px 0}
 
   .install{background:var(--sheet);border:1.5px solid var(--rule);border-radius:14px;padding:16px;margin:18px 0 4px}
@@ -189,7 +215,7 @@
   .pitch b{color:#fff}
   .pitch p a{color:#fff}
   .pitch .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .pitch .contact a{flex:1 1 190px;text-align:center;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:999px;padding:12px 14px;font-weight:600;font-size:15px;min-height:48px;display:flex;align-items:center;justify-content:center}
+  .pitch .contact a{flex:1 1 160px;text-align:center;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:999px;padding:12px 14px;font-weight:600;font-size:15px;min-height:48px;display:flex;align-items:center;justify-content:center}
 
   .refs{font-size:13.5px;color:var(--soft);margin-top:16px;padding-left:22px}
   .refs li{margin:14px 0;word-break:break-word;scroll-margin-top:24px}
@@ -200,6 +226,10 @@
   .refs .src{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;color:var(--ink);background:var(--paper);border:1px solid var(--rule-ink);border-radius:5px;padding:1px 7px;margin-left:6px;vertical-align:middle}
   .refs li:target{background:var(--cobalt-tint);outline:2px solid var(--cobalt);outline-offset:4px;border-radius:4px}
 
+  details.more{margin:6px 0 0}
+  details.more summary{cursor:pointer;display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:2px solid var(--ink);border-radius:999px;font-weight:600;background:var(--sheet);list-style:none}
+  details.more summary::-webkit-details-marker{display:none}
+  details.more[open] summary{background:var(--cobalt-tint)}
   footer{border-top:1.5px solid var(--rule-ink);padding:22px 26px 30px;font-size:13.5px;color:var(--soft)}
   footer .in{max-width:820px;margin:0 auto}
   footer p{margin:8px 0}
@@ -211,7 +241,7 @@
   button.btn{font:inherit;font-weight:600;-webkit-appearance:none;appearance:none}
 
   @media (max-width:900px){
-    .hero{grid-template-columns:1fr;padding:38px 24px 30px;gap:34px}
+    .hero{grid-template-columns:1fr;grid-template-areas:'text' 'fig' 'foot';padding:38px 24px 30px;row-gap:30px}
     .fig{max-width:460px}
   }
   @media (max-width:640px){
@@ -223,17 +253,49 @@
     .wrap{padding:0 18px 30px}
     .gates,.callgrid,.install .rows,.split{grid-template-columns:1fr}
     .split figure{max-width:300px}
+    .hero{grid-template-areas:'text' 'fig' 'foot';grid-template-rows:auto;row-gap:26px}
+    h1{font-size:clamp(34px,10vw,44px)}
+    .sheetwrap{max-height:420px;overflow:hidden}
+    .sheetin{margin-top:calc((420px - 144.82%) * .3)}
+    .tally{margin-top:14px}
+    .arch{grid-template-columns:1fr;gap:28px}
+    .arc{padding:0 14px}
+    .sec-st{top:46px;font-size:12.5px;padding:6px 9px}
+    .gate{padding-left:68px}
     .gl{font-size:11.5px;padding:5px 6px;gap:5px;border-radius:6px;width:33%}
     .gl i{width:18px;height:18px;font-size:10.5px}
     .sticker{right:-4px;top:-16px;font-size:14px;padding:7px 10px}
     footer{padding:20px 18px 28px}
   }
   @media print{
+    html.print-cl body *{visibility:hidden}
+    html.print-cl #steps,html.print-cl #steps *{visibility:visible}
+    html.print-cl #steps{position:absolute;left:0;top:0;width:100%}
+    html.print-cl #steps .sticker,html.print-cl .printrow,html.print-cl .prog,html.print-cl .pmsg{display:none}
+    html.print-cl #steps:after{content:"From patent-first-steps.vercel.app · Education, not legal advice.";display:block;margin-top:16px;font-size:10pt;color:#444}
+    .selfcheck,.printrow,details.more summary{display:none}
+    details.more>ol{display:block}
     #bar,.cta,.actions,.install,.skip,.pitch .contact{display:none}
     body{background:#fff;font-size:11pt} .frame{border:0;margin:0}
     .hero{grid-template-columns:1fr 1fr;padding:10px 0}
     details.myth .truth{display:block}
     .pitch,.call,.gl,.sticker{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  /* motion: leader lines draw themselves, pins and labels pop in, archive sheets settle as they scroll in */
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes pop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.35)}100%{transform:scale(1);opacity:1}}
+  @keyframes slidein{from{opacity:0;transform:translate(-14px,-50%)}to{opacity:1;transform:translate(0,-50%)}}
+  @keyframes stamp{0%{opacity:0;transform:rotate(var(--r,8deg)) scale(1.8)}60%{opacity:1;transform:rotate(var(--r,8deg)) scale(.92)}100%{transform:rotate(var(--r,8deg)) scale(1)}}
+  @media (prefers-reduced-motion:no-preference){
+    .leader{stroke-dasharray:1;stroke-dashoffset:0;animation:draw .7s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(.35s + var(--d,0s))}
+    .pin{transform-box:fill-box;transform-origin:center;animation:pop .35s ease-out both;animation-delay:calc(.95s + var(--i)*.18s)}
+    .gl{animation:slidein .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.2s + var(--i)*.18s)}
+    .hero-st{animation:stamp .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:1.7s}
+    details.myth[open] .stamp{animation:stamp .35s ease-out both;--r:-8deg}
+    @supports (animation-timeline:view()){
+      .arc img,.sec-st{animation:settle linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+      @keyframes settle{from{transform:translateY(28px) rotate(calc(var(--r) * 3))}to{transform:translateY(0) rotate(var(--r))}}
+    }
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.btn:hover{transform:none}}
   @media (forced-colors:active){
@@ -258,37 +320,40 @@
 </div>
 
 <header class="hero">
-  <div>
-    <p class="kicker mono">A free guide for young inventors in Hawaiʻi</p>
+  <div class="htext">
+    <p class="kicker mono">A free guide for young inventors in Hawai<span class="ok">ʻ</span>i</p>
     <h1><span class="line">Got an invention?</span> <span class="line">Here’s <span class="u">step one.</span></span></h1>
     <p class="sub">The four tests every idea must pass, six first steps, a free patent search and free help in Hawaiʻi. Plain English, for keiki and families.</p>
     <div class="cta">
       <a class="btn solid" href="#gates">Test your idea</a>
       <a class="btn" href="#steps">The checklist</a>
     </div>
+  </div>
+  <div class="hfoot">
     <p class="fine"><b>Education, not legal advice.</b> For your own invention, talk to a registered patent attorney or agent. <a href="#legal">Read the full note</a>.</p>
+    <p class="tally mono">Sheet 1 · 4 tests · 6 steps · 3 free helpers</p>
   </div>
 
   <figure class="fig" aria-labelledby="fig1cap">
-    <div class="sheetwrap">
+    <div class="sheetwrap"><div class="sheetin">
       <img src="img/edison-1100.webp" srcset="img/edison-640.webp 640w, img/edison-1100.webp 1100w" sizes="(max-width:640px) 92vw, 520px" width="1100" height="1593"
         alt="Thomas Edison’s 1880 patent drawing for an electric lamp: a round glass bulb holding a looped carbon filament, a long thin wire drawn beside it, and a close-up of the filament clamp below, signed by Edison and two witnesses.">
       <svg viewBox="0 0 640 927" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <polyline class="leader" points="211,241 300,241 346,218"/>
-        <circle class="ring" cx="346" cy="218" r="7"/><circle class="dot" cx="346" cy="218" r="3"/>
-        <polyline class="leader" points="211,362 262,362 287,342"/>
-        <circle class="ring" cx="287" cy="342" r="7"/><circle class="dot" cx="287" cy="342" r="3"/>
-        <polyline class="leader" points="211,538 226,538 250,596"/>
-        <circle class="ring" cx="250" cy="596" r="7"/><circle class="dot" cx="250" cy="596" r="3"/>
-        <polyline class="leader" points="211,668 280,668 322,612"/>
-        <circle class="ring" cx="322" cy="612" r="7"/><circle class="dot" cx="322" cy="612" r="3"/>
+        <polyline class="leader" pathLength="1" style="--d:0.00s" points="211,241 300,241 346,218"/>
+        <g class="pin" style="--i:0"><circle class="ring" cx="346" cy="218" r="7"/><circle class="dot" cx="346" cy="218" r="3"/></g>
+        <polyline class="leader" pathLength="1" style="--d:0.18s" points="211,362 262,362 287,342"/>
+        <g class="pin" style="--i:1"><circle class="ring" cx="287" cy="342" r="7"/><circle class="dot" cx="287" cy="342" r="3"/></g>
+        <polyline class="leader" pathLength="1" style="--d:0.36s" points="211,538 226,538 250,596"/>
+        <g class="pin" style="--i:2"><circle class="ring" cx="250" cy="596" r="7"/><circle class="dot" cx="250" cy="596" r="3"/></g>
+        <polyline class="leader" pathLength="1" style="--d:0.54s" points="211,668 280,668 322,612"/>
+        <g class="pin" style="--i:3"><circle class="ring" cx="322" cy="612" r="7"/><circle class="dot" cx="322" cy="612" r="3"/></g>
       </svg>
-      <a class="gl" href="#gate-1" style="top:26%"><i>1</i><span>Right kind of thing</span></a>
-      <a class="gl" href="#gate-2" style="top:39%"><i>2</i><span>Useful</span></a>
-      <a class="gl" href="#gate-3" style="top:58%"><i>3</i><span>New</span></a>
-      <a class="gl" href="#gate-4" style="top:72%"><i>4</i><span>Not obvious</span></a>
-      <span class="sticker" aria-hidden="true">STEP 1</span>
-    </div>
+      <a class="gl" href="#gate-1" style="--i:0;top:26%"><i>1</i><span>Right kind of thing</span></a>
+      <a class="gl" href="#gate-2" style="--i:1;top:39%"><i>2</i><span>Useful</span></a>
+      <a class="gl" href="#gate-3" style="--i:2;top:58%"><i>3</i><span>New</span></a>
+      <a class="gl" href="#gate-4" style="--i:3;top:72%"><i>4</i><span>Not obvious</span></a>
+    </div></div>
+    <span class="sticker hero-st" aria-hidden="true">STEP 1</span>
     <figcaption id="fig1cap"><b>FIG. 1</b> · T. A. Edison, Electric-Lamp, U.S. Patent 223,898, Jan. 27, 1880. The four notes are the four gates every patent must pass. Drawing: <a href="https://commons.wikimedia.org/wiki/File:Drawing_for_an_Electric_Lamp_-_NARA_-_595450.jpg">U.S. National Archives (NARA 595450)</a>, public domain.</figcaption>
   </figure>
 </header>
@@ -296,6 +361,7 @@
 <main class="wrap" id="main">
 
   <section id="gates" aria-labelledby="h-gates">
+    <span class="sticker sec-st" style="--r:-6deg" aria-hidden="true">4 GATES</span>
     <p class="sec mono">01 · Is it patentable?</p>
     <h2 id="h-gates">Four gates</h2>
     <p class="lead">Your invention has to get through all four.</p>
@@ -305,13 +371,27 @@
       <div class="gate" id="gate-3" tabindex="-1"><b>New</b>It isn’t already in the prior art.<sup><a href="#r4">4</a></sup></div>
       <div class="gate" id="gate-4" tabindex="-1"><b>Not obvious</b>It isn’t an obvious variation of what exists.<sup><a href="#r4">4</a></sup></div>
     </div>
+    <div class="selfcheck" id="selfcheck" hidden>
+      <p class="sc-h mono">Self-check: does your idea pass?</p>
+      <div class="sc-row" role="group" aria-label="Mark each gate your idea passes">
+        <button type="button" class="sc" data-g="0" aria-pressed="false"><i>1</i>Right kind of thing</button>
+        <button type="button" class="sc" data-g="1" aria-pressed="false"><i>2</i>Useful</button>
+        <button type="button" class="sc" data-g="2" aria-pressed="false"><i>3</i>New</button>
+        <button type="button" class="sc" data-g="3" aria-pressed="false"><i>4</i>Not obvious</button>
+      </div>
+      <p class="sc-out" id="sc-out" aria-live="polite">Tap each gate you think your idea passes.</p>
+      <button type="button" class="btn sc-share" id="sc-share">Copy a link to my answers</button>
+      <p class="sc-note">Only a patent examiner decides for real. Your answers stay in this page’s link and are not sent anywhere.</p>
+    </div>
   </section>
 
   <section id="steps" aria-labelledby="h-steps">
+    <span class="sticker sec-st" style="--r:5deg" aria-hidden="true">6 STEPS</span>
     <p class="sec mono">02 · The checklist</p>
     <h2 id="h-steps">Your first steps</h2>
     <div class="prog" aria-hidden="true"><i id="pfill"></i></div>
     <p class="pmsg" id="pmsg" aria-live="polite">Tap each step as you go.</p>
+    <p class="printrow" id="printrow" hidden><button type="button" class="btn" id="printcl">Print the checklist</button></p>
     <ol class="checks">
       <li><span class="box" aria-hidden="true"></span><span class="tx"><b>Write it down.</b> Date it, sketch it, describe how it works.<sup><a href="#r15">15</a></sup></span></li>
       <li><span class="box" aria-hidden="true"></span><span class="tx"><b>Zip your lips before you file.</b> The U.S. gives a one-year grace period after your own disclosure, but most countries give none, so file before you show.<sup><a href="#r7">7</a></sup></span></li>
@@ -352,23 +432,44 @@
     <p><b>And they are not the same as a trademark or copyright.</b> A patent protects an invention; a trademark protects a name or logo (also at the USPTO); a copyright protects creative work like writing or music (at the U.S. Copyright Office, automatically once it is fixed); a trade secret protects confidential information for as long as you keep it secret.<sup><a href="#r5">5</a>,<a href="#r6">6</a></sup></p>
   </section>
 
-  <section aria-labelledby="h-myths">
+  <section id="myths" aria-labelledby="h-myths">
+    <span class="sticker sec-st" style="--r:-4deg" aria-hidden="true">BUSTED</span>
     <p class="sec mono">05 · Myths</p>
     <h2 id="h-myths">Myths, busted</h2>
     <p class="lead">Tap each one to bust it.</p>
-    <details class="myth"><summary><span>“You can patent an idea.”</span><span class="tapn">Bust</span></summary><p class="truth">No. You patent a specific, described invention, not a bare concept.<sup><a href="#r4">4</a></sup></p></details>
-    <details class="myth"><summary><span>“I have to build a working model first.”</span><span class="tapn">Bust</span></summary><p class="truth">No. The USPTO rarely requires a model. A clear written description is usually enough.<sup><a href="#r1">1</a></sup></p></details>
-    <details class="myth"><summary><span>“Mailing myself a letter protects me.”</span><span class="tapn">Bust</span></summary><p class="truth">No. The “poor man’s patent” has no legal effect. Since March 16, 2013 the U.S. is first-inventor-to-file, so only filing counts.<sup><a href="#r15">15</a></sup></p></details>
-    <details class="myth"><summary><span>“A provisional is a patent.”</span><span class="tapn">Bust</span></summary><p class="truth">No. It’s a 12-month placeholder that is never examined.<sup><a href="#r9">9</a></sup></p></details>
-    <details class="myth"><summary><span>“Patents are cheap and fast.”</span><span class="tapn">Bust</span></summary><p class="truth">No. A full patent commonly costs thousands and often takes two or more years to grant.<sup><a href="#r10">10</a></sup></p></details>
+    <details class="myth"><summary><span>“You can patent an idea.”</span><span class="tapn">Bust it</span><span class="stamp" aria-hidden="true">BUSTED ✓</span></summary><p class="truth">No. You patent a specific, described invention, not a bare concept.<sup><a href="#r4">4</a></sup></p></details>
+    <details class="myth"><summary><span>“I have to build a working model first.”</span><span class="tapn">Bust it</span><span class="stamp" aria-hidden="true">BUSTED ✓</span></summary><p class="truth">No. The USPTO rarely requires a model. A clear written description is usually enough.<sup><a href="#r1">1</a></sup></p></details>
+    <details class="myth"><summary><span>“Mailing myself a letter protects me.”</span><span class="tapn">Bust it</span><span class="stamp" aria-hidden="true">BUSTED ✓</span></summary><p class="truth">No. The “poor man’s patent” has no legal effect. Since March 16, 2013 the U.S. is first-inventor-to-file, so only filing counts.<sup><a href="#r15">15</a></sup></p></details>
+    <details class="myth"><summary><span>“A provisional is a patent.”</span><span class="tapn">Bust it</span><span class="stamp" aria-hidden="true">BUSTED ✓</span></summary><p class="truth">No. It’s a 12-month placeholder that is never examined.<sup><a href="#r9">9</a></sup></p></details>
+    <details class="myth"><summary><span>“Patents are cheap and fast.”</span><span class="tapn">Bust it</span><span class="stamp" aria-hidden="true">BUSTED ✓</span></summary><p class="truth">No. A full patent commonly costs thousands and often takes two or more years to grant.<sup><a href="#r10">10</a></sup></p></details>
   </section>
 
-  <section aria-labelledby="h-help">
+  <section id="archive" aria-labelledby="h-archive">
+    <p class="sec mono">From the archive</p>
+    <h2 id="h-archive">Drawings that made it through</h2>
+    <p class="lead">Edison and the Wright brothers got their patents. So did these two inventors, Margaret E. Knight and Mary Anderson. Here are their drawings, from the U.S. patent record.</p>
+    <div class="arch">
+      <figure class="arc" style="--r:-2deg">
+        <img src="img/knight-640.webp" srcset="img/knight-640.webp 640w, img/knight-1100.webp 1100w" sizes="(max-width:640px) 88vw, 380px" width="640" height="1003" loading="lazy"
+          alt="Sheet 1 of Margaret E. Knight’s 1879 patent drawing for a paper-bag machine: a dense front view of gears, rollers, a hand crank and a long folding bed, with numbered parts.">
+        <figcaption><b>FIG. 3</b> · M. E. Knight, Paper-Bag Machine, U.S. Patent 220,925, Oct. 28, 1879. Sheet 1 of 6. Scan: <a href="https://commons.wikimedia.org/wiki/File:US220925-Paper_bag_machine_(1).jpg">U.S. patent record via Wikimedia Commons</a>, public domain. Toned to paper.</figcaption>
+      </figure>
+      <figure class="arc" style="--r:1.8deg">
+        <img src="img/anderson-640.webp" srcset="img/anderson-640.webp 640w, img/anderson-1100.webp 1100w" sizes="(max-width:640px) 88vw, 380px" width="640" height="975" loading="lazy"
+          alt="Mary Anderson’s 1903 patent drawing for a window cleaning device: a window frame with a swinging arm and blade drawn across the glass, plus close-ups of the handle and blade.">
+        <figcaption><b>FIG. 4</b> · M. Anderson, Window Cleaning Device, U.S. Patent 743,801, Nov. 10, 1903. Scan: <a href="https://commons.wikimedia.org/wiki/File:Anderson_Window_Cleaning_Device_1903.png">U.S. patent record via Wikimedia Commons</a>, public domain. Toned to paper.</figcaption>
+      </figure>
+    </div>
+    <p class="lead">Look up any of these by number in <a href="https://patents.google.com">Google Patents</a> or <a href="https://ppubs.uspto.gov/pubwebapp/">USPTO Patent Public Search</a>, the same free tools from step 3.</p>
+  </section>
+
+  <section id="help" aria-labelledby="h-help">
+    <span class="sticker sec-st" style="--r:6deg" aria-hidden="true">FREE</span>
     <p class="sec mono">06 · Free help</p>
     <h2 id="h-help">Free help: tap to call</h2>
     <div class="callgrid">
       <a class="call" href="tel:18667673848"><div class="l">USPTO Pro Se Center</div><div class="v">1-866-767-3848</div></a>
-      <a class="call" href="tel:8085863477"><div class="l">Hawaiʻi State Library · Patents</div><div class="v">(808) 586-3477</div></a>
+      <a class="call hot" href="tel:8085863477"><div class="l">Hawai<span class="ok">ʻ</span>i State Library · Patents</div><div class="v">(808) 586-3477</div></a>
     </div>
     <p class="lead">Numbers from the USPTO<sup><a href="#r13">13</a></sup> and the Hawaiʻi State Public Library System.<sup><a href="#r16">16</a></sup></p>
     <p>If money is tight, the <b>Patent Pro Bono Program</b> offers free volunteer attorneys for those who qualify; Hawaiʻi inventors are served through the California Inventors Assistance Program.<sup><a href="#r14">14</a>,<a href="#r22">22</a></sup></p>
@@ -410,9 +511,10 @@
 
     <div class="pitch">
       <h3>Liked this take-home?</h3>
-      <p>This was researched, written, and designed by <a href="https://rn-selected-work.vercel.app/" target="_blank" rel="noopener noreferrer"><b>RN Collins</b></a>, a law student and creator-analyst who turns technical work into things people actually keep and use: explainers, briefs, interactive resources, and small tools.</p>
-      <p>If you’d like one made for your school, library, club or makerspace, I’d love to talk.</p>
+      <p>It was researched, written and designed by <a href="https://rn-selected-work.vercel.app/" target="_blank" rel="noopener noreferrer"><b>RN Collins</b></a>, a law student who turns dense rules into explainers, guides, interactive tools and small apps that people actually keep.</p>
+      <p>Want one made for your people? She builds them for inventors and families at home; for schools, libraries, makerspaces and clubs; and for startups, small businesses and teams at work.</p>
       <div class="contact">
+        <a href="https://rn-selected-work.vercel.app/">See her work</a>
         <a href="https://www.instagram.com/rn_collins/">Message on Instagram</a>
         <a href="https://www.linkedin.com/in/rn-collins/">Connect on LinkedIn</a>
       </div>
@@ -429,6 +531,9 @@
       <li id="r3"><a href="https://www.uspto.gov/patents/basics/types-patent-applications" target="_blank" rel="noopener noreferrer">USPTO: Types of patent applications</a> <span class="src">Official · USPTO</span><span class="ann">The official breakdown of utility, design, and plant patents. Source for the three-types section.</span></li>
       <li id="r4"><a href="https://www.uspto.gov/web/offices/pac/mpep/s2104.html" target="_blank" rel="noopener noreferrer">USPTO: MPEP §2104, requirements for patentability</a> <span class="src">Primary · USPTO rulebook</span><span class="ann">The examiner’s guide to §§101–103. Source for the “four gates”: patentable subject matter, usefulness, novelty, and non-obviousness.</span></li>
       <li id="r5"><a href="https://www.uspto.gov/trademarks/basics/trademark-patent-copyright" target="_blank" rel="noopener noreferrer">USPTO: Trademark, patent, or copyright?</a> <span class="src">Official · USPTO</span><span class="ann">The USPTO’s own side-by-side. Used to keep the patent-vs-trademark-vs-copyright-vs-trade-secret distinctions accurate, since families mix these up constantly.</span></li>
+    </ol>
+    <details class="more" id="more-src"><summary>Show all 22 sources</summary>
+    <ol class="refs" start="6">
       <li id="r6"><a href="https://www.copyright.gov/what-is-copyright/" target="_blank" rel="noopener noreferrer">U.S. Copyright Office: What is copyright?</a> <span class="src">Official · U.S. Copyright Office</span><span class="ann">The primary source for the copyright half of that comparison, and the reminder that copyright is handled by a different office (the Library of Congress), not the USPTO.</span></li>
       <li id="r7"><a href="https://www.uspto.gov/web/offices/pac/mpep/s2152.html" target="_blank" rel="noopener noreferrer">USPTO: MPEP §2152, prior art and the grace period</a> <span class="src">Primary · USPTO rulebook</span><span class="ann">The rule behind the most important warning here: the U.S. one-year grace period after your own disclosure, and why most other countries give none. This is the “file before you show” citation.</span></li>
       <li id="r8"><a href="https://www.uspto.gov/patents/search/patent-public-search" target="_blank" rel="noopener noreferrer">USPTO: Patent Public Search</a> <span class="src">Official tool · USPTO</span><span class="ann">The free official search tool. Linked so young inventors can check what already exists before spending anything.</span></li>
@@ -439,14 +544,15 @@
       <li id="r13"><a href="https://www.uspto.gov/patents/patents-ombuds/pro-se-assistance-center" target="_blank" rel="noopener noreferrer">USPTO: Pro Se Assistance Center</a> <span class="src">Official · USPTO</span><span class="ann">The free help line for people filing without an attorney. Source for the 1-866-767-3848 tap-to-call button.</span></li>
       <li id="r14"><a href="https://www.uspto.gov/patents/basics/using-legal-services/pro-bono/patent-pro-bono-program" target="_blank" rel="noopener noreferrer">USPTO: Patent Pro Bono Program</a> <span class="src">Official · USPTO</span><span class="ann">The national free-attorney program. Confirms that income-qualified Hawaiʻi inventors are served through the California Inventors Assistance Program.</span></li>
       <li id="r15"><a href="https://www.uspto.gov/patents/first-inventor-file-fitf-resources" target="_blank" rel="noopener noreferrer">USPTO: First-inventor-to-file resources</a> <span class="src">Official · USPTO</span><span class="ann">Explains the 2013 shift to first-inventor-to-file, which is why the “poor man’s patent” myth is dead. Backs that myth-buster.</span></li>
-      <li id="r16"><a href="https://www.librarieshawaii.org/how-do-i/get-federal-documents/patent-and-trademarks/" target="_blank" rel="noopener noreferrer">Hawaiʻi State Public Library System: Patents &amp; Trademarks</a> <span class="src">Government · Hawaiʻi</span><span class="ann">Confirms the Patent &amp; Trademark Resource Center is at the Hawaiʻi State Library (not a UH library) and provides the (808) 586-3477 number in the resource box.</span></li>
+      <li id="r16"><a href="https://www.librarieshawaii.org/how-do-i/get-federal-documents/patent-and-trademarks/" target="_blank" rel="noopener noreferrer">Hawaiʻi State Public Library System: Patents &amp; Trademarks</a> <span class="src">Government · Hawai<span class="ok">ʻ</span>i</span><span class="ann">Confirms the Patent &amp; Trademark Resource Center is at the Hawaiʻi State Library (not a UH library) and provides the (808) 586-3477 number in the resource box.</span></li>
       <li id="r17"><a href="https://research.hawaii.edu/oic/" target="_blank" rel="noopener noreferrer">University of Hawaiʻi: Office of Innovation and Commercialization</a> <span class="src">University · UH</span><span class="ann">The current UH tech-transfer office. Included because inventions made using UH resources may be subject to UH’s IP rules.</span></li>
       <li id="r18"><a href="https://www.uspto.gov/learning-and-resources/kids-educators" target="_blank" rel="noopener noreferrer">USPTO: Kids, students, and educators</a> <span class="src">Official · USPTO</span><span class="ann">The USPTO’s free youth learning hub. Linked as a next step for young inventors and their teachers.</span></li>
       <li id="r19"><a href="https://www.invent.org/programs/camp-invention" target="_blank" rel="noopener noreferrer">National Inventors Hall of Fame: Camp Invention</a> <span class="src">Nonprofit · NIHF</span><span class="ann">A K–6 summer STEM program that runs in Hawaiʻi. Included as a hands-on option for younger keiki.</span></li>
       <li id="r20"><a href="https://inspirationhawaiimuseum.org/" target="_blank" rel="noopener noreferrer">Inspiration Hawaii Museum</a> <span class="src">Host org</span><span class="ann">The venue, at 900 Richards Street in downtown Honolulu, and the source for the date and time of the panel. The museum is not open to the public day to day; it opens for events like this one.</span></li>
-      <li id="r21"><a href="https://luma.com/rw640sa8" target="_blank" rel="noopener noreferrer">Patent Your Invention &amp; Innovation Archipelago: event listing</a> <span class="src">Event · Hawaiʻi Tech Week</span><span class="ann">The panel’s own listing. Source for the three inventors on the panel and what the listing says about each of them.</span></li>
+      <li id="r21"><a href="https://luma.com/rw640sa8" target="_blank" rel="noopener noreferrer">Patent Your Invention &amp; Innovation Archipelago: event listing</a> <span class="src">Event · Hawai<span class="ok">ʻ</span>i Tech Week</span><span class="ann">The panel’s own listing. Source for the three inventors on the panel and what the listing says about each of them.</span></li>
       <li id="r22"><a href="https://www.uspto.gov/about-us/uspto-office-locations/hawaii" target="_blank" rel="noopener noreferrer">USPTO: Resources for Hawaii inventors</a> <span class="src">Official · USPTO</span><span class="ann">The USPTO’s own Hawaiʻi page. States directly that Hawaiʻi inventors are served by the California Inventors Assistance Program, which is the basis for the pro bono line above.</span></li>
     </ol>
+    </details>
   </section>
 </main>
 
@@ -463,18 +569,65 @@
   var bar=document.getElementById('bar');
   addEventListener('scroll',function(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';},{passive:true});
 
+  /* shareable state: ?gates=1011&steps=110000 (kept in the link only, never sent anywhere) */
+  var qs=new URLSearchParams(location.search);
+  function bits(k,n){var v=qs.get(k)||'';var a=[];for(var i=0;i<n;i++)a.push(v.charAt(i)==='1');return a;}
+  function save(){var u=new URL(location.href);
+    var g=gb.map(function(b){return b.getAttribute('aria-pressed')==='true'?'1':'0'}).join('');
+    var st=items.map(function(li){return li.classList.contains('on')?'1':'0'}).join('');
+    if(/1/.test(g))u.searchParams.set('gates',g);else u.searchParams.delete('gates');
+    if(/1/.test(st))u.searchParams.set('steps',st);else u.searchParams.delete('steps');
+    history.replaceState(null,'',u.pathname+(u.search||'')+u.hash);}
+
+  /* checklist */
   var items=[].slice.call(document.querySelectorAll('ol.checks li')),fill=document.getElementById('pfill'),msg=document.getElementById('pmsg'),
       lines=['Tap each step as you go.','Good start.','Keep going.','Over halfway.','Almost there.','One more.','That’s the path. Now go build it.'];
-  items.forEach(function(li){
-    li.setAttribute('tabindex','0'); li.setAttribute('role','checkbox'); li.setAttribute('aria-checked','false');
+  function paintSteps(){var n=document.querySelectorAll('ol.checks li.on').length;
+    fill.style.width=(n/items.length*100)+'%'; msg.textContent=lines[n]; msg.classList.toggle('done',n===items.length);}
+  var sb=bits('steps',items.length);
+  items.forEach(function(li,i){
+    li.setAttribute('tabindex','0'); li.setAttribute('role','checkbox');
+    if(sb[i])li.classList.add('on');
+    li.setAttribute('aria-checked',li.classList.contains('on')?'true':'false');
     li.addEventListener('click',function(e){
       if(e.target.closest('a'))return;
       li.classList.toggle('on'); li.setAttribute('aria-checked',li.classList.contains('on')?'true':'false');
-      var n=document.querySelectorAll('ol.checks li.on').length;
-      fill.style.width=(n/items.length*100)+'%'; msg.textContent=lines[n]; msg.classList.toggle('done',n===items.length);
+      paintSteps(); save();
     });
     li.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();li.click();}});
   });
+  paintSteps();
+  document.getElementById('printrow').hidden=false;
+  document.getElementById('printcl').addEventListener('click',function(){
+    var h=document.documentElement;h.classList.add('print-cl');window.print();setTimeout(function(){h.classList.remove('print-cl');},500);});
+
+  /* four-gate self-check */
+  var names=['Right kind of thing','Useful','New','Not obvious'];
+  var sc=document.getElementById('selfcheck'),out=document.getElementById('sc-out'),gb=[].slice.call(sc.querySelectorAll('.sc'));
+  sc.hidden=false;
+  var gs=bits('gates',4);
+  gb.forEach(function(b,i){ if(gs[i])b.setAttribute('aria-pressed','true');
+    b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');paintGates();save();});});
+  function paintGates(){
+    var on=gb.filter(function(b){return b.getAttribute('aria-pressed')==='true'}).length;
+    var open=names.filter(function(n,i){return gb[i].getAttribute('aria-pressed')!=='true'});
+    out.classList.toggle('all',on===4);
+    if(on===0){out.textContent='Tap each gate you think your idea passes.';}
+    else if(on===4){out.textContent='All four, by your own reckoning. Next: write it down, then search (steps 1 and 3).';}
+    else{var srch=open.indexOf('New')>-1||open.indexOf('Not obvious')>-1;
+      out.textContent='Your idea passes '+on+' of 4, by your own reckoning. Still open: '+open.join(', ')+'.'+(srch?' A free search (step 3) is the best way to test New and Not obvious.':' Reread those gates above, then talk to the free helpers below.');}
+  }
+  paintGates();
+  document.getElementById('sc-share').addEventListener('click',function(){var t=this;save();
+    if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){t.textContent='Link copied ✓';},function(){t.textContent='Copy the address bar to share';});}
+    else{t.textContent='Copy the address bar to share';}});
+
+  /* sources: open the folded list when a footnote points inside it */
+  var more=document.getElementById('more-src');
+  function openFor(h){if(h&&/^#r\d+$/.test(h)&&more.querySelector(h)){more.open=true;}}
+  openFor(location.hash);
+  addEventListener('hashchange',function(){openFor(location.hash);var el=document.querySelector(location.hash);if(el)el.scrollIntoView();});
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#r"]');if(a)openFor(a.getAttribute('href'));},true);
 
   var pb=document.getElementById('printpdf'),sh=document.getElementById('share');
   pb.hidden=false; sh.hidden=false;
@@ -482,7 +635,7 @@
   sh.addEventListener('click',function(ev){ev.preventDefault();
     if(navigator.share){navigator.share({title:'Got an invention? Here’s step one.',url:location.href});}
     else if(navigator.clipboard){navigator.clipboard.writeText(location.href);this.textContent='Link copied ✓';}});
-  addEventListener('beforeprint',function(){document.querySelectorAll('details.myth').forEach(function(d){d.open=true;});});
+  addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true;});});
 
   (function(){var ua=navigator.userAgent||'';var isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);var isAnd=/Android/.test(ua);
     if(isIOS){document.getElementById('os-ios').classList.add('hi');}else if(isAnd){document.getElementById('os-and').classList.add('hi');}})();
