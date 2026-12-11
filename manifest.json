@@ -1,13 +1,22 @@
 {
   "name": "So You Have an Invention: First Steps",
   "short_name": "Patent Basics",
-  "description": "A plain-English first-steps guide to patents for young inventors and their families, by RN Collins.",
+  "description": "The four tests an idea must pass, a free patent search, myths busted, and free help in Hawaiʻi. Plain English, for keiki and families. By RN Collins.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f7f7",
-  "theme_color": "#0e375d",
+  "background_color": "#F4EFE3",
+  "theme_color": "#F4EFE3",
   "icons": [
-    { "src": "icon-tc-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-tc-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "icon-tc-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-tc-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

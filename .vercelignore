@@ -1,0 +1,8 @@
+# Studio files stay in the repo but are not served on the live site.
+CLAUDE.md
+AGENTS.md
+README.md
+.github
+*.py
+*.sh
+og-first-steps.png

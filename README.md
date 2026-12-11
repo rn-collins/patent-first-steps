@@ -1,21 +1,25 @@
-# So You Have an Invention: First Steps
+# Patent First Steps
 
-A plain-English first-steps guide to patents for young inventors and their families, by RN Collins, made for Hawaiʻi Tech Week 2026.
+"Got an invention? Here's step one." A plain-English first-steps guide to patents for young inventors and their families in Hawaiʻi, by RN Collins. First written for Hawaiʻi Tech Week 2026.
 
 **Live:** https://patent-first-steps.vercel.app
 
 ## Repository contents
 
-`icon-tc-180.png`, `icon-tc-192.png`, `icon-tc-512.png`, `index.html`, `manifest.json`, `og.png`
+- `index.html`: the whole site (inline CSS, a little JS; all content shows without JS)
+- `img/`: public-domain patent drawings (Edison, U.S. Pat. 223,898; Wright, U.S. Pat. 821,393; U.S. National Archives via Wikimedia Commons), WebP
+- `fonts/`: Lexend Exa, Lexend and Reddit Mono (SIL Open Font License, licence texts included)
+- `manifest.json`, `icon-tc-*.png`, `og-card.png` (link preview card)
+- `.vercelignore`: keeps studio files (CLAUDE.md, AGENTS.md, this README, scripts) off the live site
 
 ## Local development
 
-Static site. No build step — open `index.html`, or serve the directory with any static file server.
+Static site. No build step. Open `index.html`, or serve the directory with any static file server.
 
 ## Deployment
 
-Deployed on Vercel from `main`. Every push to `main` triggers a production build.
+Deployed on Vercel from `main`. Every push to `main` triggers a production build; other branches get preview builds.
 
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE).
+Apache-2.0, see [LICENSE](LICENSE). Drawings are public domain; fonts are under the SIL Open Font License.
